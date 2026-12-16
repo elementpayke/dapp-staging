@@ -8,7 +8,7 @@ import { getTokenFromCookies } from "@/lib/auth-cookies";
  * Forwards the request to the backend with the user's session token.
  */
 export async function POST(request: Request) {
-  const token = getTokenFromCookies();
+  const token = await getTokenFromCookies();
   if (!token) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
